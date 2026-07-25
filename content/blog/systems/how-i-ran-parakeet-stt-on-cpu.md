@@ -8,6 +8,7 @@ date: "2026-07-25"
 
 ![Optimal CPU Running](/how-i-ran-parakeet-0-6.png)
 
+<video controls src="/parakeet-0-6B.mp4"></video>
 
 ## The itch
 

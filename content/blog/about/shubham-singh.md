@@ -32,5 +32,5 @@ I’m currently working at the intersection of AI infrastructure, product engine
 ## Links
 
 - GitHub: https://github.com/FirePheonix
-- LinkedIn: https://www.linkedin.com/in/shubham-singh/
+- LinkedIn: https://www.linkedin.com/in/shubham-singh-8a5643198/
 - Email: shubhsoch@gmail.com
