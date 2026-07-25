@@ -66,10 +66,8 @@ export function Navbar({
       links.find((post) => post.href.startsWith("/about/"))?.href ?? homeHref,
     [homeHref, links],
   );
-  const portfolioHref =
-    "https://portfolio-v2-koxw.vercel.app/projects/vengenceui";
-  const githubHref =
-    "https://github.com/FirePheonix/vengeance-ui-blog-template";
+  const portfolioHref = "https://portfolio-v2-koxw.vercel.app";
+  const githubHref = "https://github.com/FirePheonix";
 
   return (
     <header className="sticky top-0 isolate z-[200] border-b border-neutral-200 bg-background/95 dark:border-[#222] dark:bg-[#050608]/95">
@@ -82,7 +80,7 @@ export function Navbar({
           >
             <LogoIcon className="w-6 rotate-180 text-foreground" />
             <span className="font-[family-name:var(--font-orbitron)] text-xl font-bold tracking-tight">
-              Vengeance Blog
+              Shubham Blogpost
             </span>
           </Link>
 

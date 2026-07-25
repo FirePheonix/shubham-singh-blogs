@@ -26,11 +26,11 @@ const orbitron = Orbitron({
 
 export const metadata: Metadata = {
   title: {
-    default: "Vengeance Blog Template",
-    template: "%s | Vengeance Blog",
+    default: "Shubham Blogpost",
+    template: "%s | Shubham Blogpost",
   },
   description:
-    "Docs-shell blog template ported from Vengeance UI — Next.js + Tailwind v4 with a left index of sample technical essays.",
+    "A personal blog archive with posts about machine learning, systems, open source, and engineering journeys.",
 };
 
 export default async function RootLayout({
