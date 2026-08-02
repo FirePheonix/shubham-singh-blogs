@@ -9,6 +9,7 @@ import {
   BlogHeader,
 } from "@/components/blog/article";
 import { MermaidDiagram } from "@/components/blog/mermaid-diagram";
+import { AudiobookPlayer } from "@/components/blog/audiobook-player";
 import type { BlogPost, TOCHeading } from "@/lib/blog-types";
 import { getAdjacentPosts } from "@/lib/blog-server";
 
@@ -62,7 +63,8 @@ export function BlogPostView({
               <span aria-hidden>·</span>
               <span>Inspired by {post.inspiredBy}</span>
             </div>
-            <div className="shrink-0">
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
+              {post.audio && <AudiobookPlayer src={post.audio} />}
               <Link
                 href={`${post.href}/for-ai`}
                 className="inline-flex rounded-md border border-neutral-300 bg-neutral-50 px-2 py-0.5 text-[11px] font-medium text-neutral-700 transition-colors hover:bg-neutral-100 dark:border-zinc-700 dark:bg-zinc-900/40 dark:text-zinc-300 dark:hover:bg-zinc-800/70"
@@ -163,7 +165,7 @@ export function BlogPostView({
               return <BlogCodeBlock code={rawCode} title={language} />;
             },
             img: ({ src, alt }) => (
-              <div className="w-full max-w-4xl overflow-hidden rounded-md border border-neutral-300 bg-background shadow-[0_18px_44px_rgba(15,15,18,0.12)] dark:border-zinc-700 dark:bg-zinc-950 dark:shadow-[0_18px_44px_rgba(0,0,0,0.45)]">
+              <span className="block w-full max-w-4xl overflow-hidden rounded-md border border-neutral-300 bg-background shadow-[0_18px_44px_rgba(15,15,18,0.12)] dark:border-zinc-700 dark:bg-zinc-950 dark:shadow-[0_18px_44px_rgba(0,0,0,0.45)]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={src ?? ""}
@@ -171,10 +173,10 @@ export function BlogPostView({
                   loading="lazy"
                   className="block h-auto w-full"
                 />
-              </div>
+              </span>
             ),
             video: ({ src, children }) => (
-              <div className="w-full max-w-4xl overflow-hidden rounded-md border border-neutral-300 bg-background shadow-[0_18px_44px_rgba(15,15,18,0.12)] dark:border-zinc-700 dark:bg-zinc-950 dark:shadow-[0_18px_44px_rgba(0,0,0,0.45)]">
+              <span className="block w-full max-w-4xl overflow-hidden rounded-md border border-neutral-300 bg-background shadow-[0_18px_44px_rgba(15,15,18,0.12)] dark:border-zinc-700 dark:bg-zinc-950 dark:shadow-[0_18px_44px_rgba(0,0,0,0.45)]">
                 <video
                   controls
                   preload="metadata"
@@ -184,7 +186,7 @@ export function BlogPostView({
                 >
                   {children}
                 </video>
-              </div>
+              </span>
             ),
             script: () => null,
             a: ({ href, children }) => {
@@ -194,7 +196,7 @@ export function BlogPostView({
 
               if (isVideoLink) {
                 return (
-                  <div className="w-full max-w-4xl overflow-hidden rounded-md border border-neutral-300 bg-background shadow-[0_18px_44px_rgba(15,15,18,0.12)] dark:border-zinc-700 dark:bg-zinc-950 dark:shadow-[0_18px_44px_rgba(0,0,0,0.45)]">
+                  <span className="block w-full max-w-4xl overflow-hidden rounded-md border border-neutral-300 bg-background shadow-[0_18px_44px_rgba(15,15,18,0.12)] dark:border-zinc-700 dark:bg-zinc-950 dark:shadow-[0_18px_44px_rgba(0,0,0,0.45)]">
                     <video
                       controls
                       preload="metadata"
@@ -202,7 +204,7 @@ export function BlogPostView({
                       src={href}
                       className="block h-auto w-full bg-black"
                     />
-                  </div>
+                  </span>
                 );
               }
 

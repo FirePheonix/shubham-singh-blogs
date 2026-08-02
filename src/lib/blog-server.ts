@@ -21,6 +21,7 @@ type Frontmatter = {
   date?: string;
   readingTime?: string;
   isNew?: boolean;
+  audio?: string;
 };
 
 function titleCase(value: string) {
@@ -151,6 +152,7 @@ export function getAllPosts(): BlogPost[] {
         category,
         markdown,
         headings,
+        audio: data.audio,
       } satisfies BlogPost;
     })
     .sort((a, b) => a.slug.localeCompare(b.slug));

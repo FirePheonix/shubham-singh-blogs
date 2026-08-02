@@ -18,6 +18,7 @@ export type BlogPost = {
   category: string;
   markdown: string;
   headings: TOCHeading[];
+  audio?: string;
 };
 
 export type BlogNavItem = {

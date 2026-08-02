@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+  <title id="title">Allocation churn versus reuse</title>
+  <desc id="desc">White-mode systems diagram for the Custom Kernels Are King blog post.</desc>
+  <defs>
+    <style>
+      .title{font:700 34px ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;fill:#111827}
+      .h{font:700 22px ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;fill:#111827}
+      .t{font:500 17px ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;fill:#111827}
+      .s{font:500 14px ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;fill:#4b5563}
+      .tiny{font:600 12px ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;fill:#4b5563}
+      .panel{fill:#f8fafc;stroke:#cbd5e1;stroke-width:2}
+      .box{fill:white;stroke:#111827;stroke-width:2}
+      .soft{fill:#f1f5f9;stroke:#cbd5e1;stroke-width:2}
+      .arrow{stroke:#111827;stroke-width:2.4;fill:none;marker-end:url(#arrow)}
+      .blue{fill:#2563eb}
+      .green{fill:#16a34a}
+      .amber{fill:#d97706}
+      .red{fill:#dc2626}
+      .dash{stroke-dasharray:8 8}
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#111827" />
+    </marker>
+  </defs>
+  <rect width="1200" height="720" fill="white"/>
+  
+      <text x="60" y="66" class="title">Hot-path allocation removal</text>
+      <text x="60" y="98" class="s">The boring scratch-buffer work is what makes repeated inference less jittery.</text>
+      <rect x="95" y="155" width="455" height="430" rx="14" class="panel"/>
+      <rect x="650" y="155" width="455" height="430" rx="14" class="panel"/>
+      <text x="322" y="205" text-anchor="middle" class="h">Before</text>
+      <text x="878" y="205" text-anchor="middle" class="h">After</text>
+      <rect x="190" y="260" width="92" height="50" rx="8" class="box"/>
+  <text x="236" y="291" text-anchor="middle" class="t">alloc</text>
+  <rect x="300" y="260" width="92" height="50" rx="8" class="soft"/>
+  <text x="346" y="291" text-anchor="middle" class="t">compute</text>
+  <rect x="410" y="260" width="92" height="50" rx="8" class="box"/>
+  <text x="456" y="291" text-anchor="middle" class="t">free</text>
+  <rect x="190" y="370" width="92" height="50" rx="8" class="box"/>
+  <text x="236" y="401" text-anchor="middle" class="t">alloc</text>
+  <rect x="300" y="370" width="92" height="50" rx="8" class="soft"/>
+  <text x="346" y="401" text-anchor="middle" class="t">compute</text>
+  <rect x="410" y="370" width="92" height="50" rx="8" class="box"/>
+  <text x="456" y="401" text-anchor="middle" class="t">free</text>
+  
+      <path d="M282 285 H300" class="arrow"/><path d="M392 285 H410" class="arrow"/>
+      <path d="M282 395 H300" class="arrow"/><path d="M392 395 H410" class="arrow"/>
+      <rect x="735" y="270" width="285" height="78" rx="10" fill="white" stroke="#16a34a" stroke-width="3"/>
+      <text x="878" y="302" text-anchor="middle" class="h">thread-local scratch</text>
+      <text x="878" y="330" text-anchor="middle" class="s">grown once, reused in hot loops</text>
+      <path d="M878 348 V420" class="arrow"/>
+      <rect x="755" y="420" width="245" height="66" rx="8" class="box"/>
+  <text x="877.5" y="449" text-anchor="middle" class="t">compute repeatedly</text>
+  <text x="877.5" y="473" text-anchor="middle" class="s">less allocator noise</text>
+    
+</svg>
